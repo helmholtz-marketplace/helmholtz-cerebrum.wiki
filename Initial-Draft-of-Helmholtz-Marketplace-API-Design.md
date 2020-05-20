@@ -363,3 +363,175 @@ path:
         '500':
           description: Internal Server Error. Please contact the administrator.
 ```
+
+## Service API
+
+### HTTP method GET
+
+- A. Get a list of all services
+```yml
+path:
+  /services:
+    GET:
+      summary: get all services
+      responses:
+        '200':
+          description: returns a list of services
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  timestamp:
+                    type: string
+                  services:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/service'
+        '401':
+          description: Authorization information is either missing or invalid.
+        '400':
+          description: Invalid request, please check your request parameters.
+        '500':
+          description: Internal Server Error. Please contact the administrator.
+```
+
+- B. find service by name or id
+```yml
+path:
+  /services/{id}:
+  /service/{name}:
+    GET:
+      summary: get a service by `id` or `name`
+      parameters:
+        - in: query
+          name: id
+          description: unique service id 
+          schema:
+            type: integer
+            minimum: 1
+        - in: query
+          name: name
+          description: service name 
+          schema:
+            type: string
+      responses:
+        '200':
+          description: returns a service
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/service'
+        '400':
+          description: Invalid request, please check your request parameters.
+        '401':
+          description: Authorization information is missing or invalid.
+        '404':
+          description: Invalid request. Service not found.
+        '500':
+          description: Internal Server Error. Please contact the administrator.
+```
+
+- C. get list of services by service name or/and description
+```yml
+path:
+  /services?{query}:
+    GET:
+      summary: get a service by name or description
+      parameters:
+        - in: query
+          name: name
+          schema:
+            type: string
+        - in: query
+          name: description
+          schema:
+            type: string
+      responses:
+        '200':
+          description: returns a list of services by the name or description
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  timestamp:
+                    type: string
+                  services:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/service'
+        '401':
+          description: Authorization information is either missing or invalid.
+        '400':
+          description: Invalid request, please check your request parameters.
+        '500':
+          description: Internal Server Error. Please contact the administrator.
+```
+
+- D. sorting
+```yml
+path:
+  /services?{sort=+-name}:
+    GET:
+      summary: sort a servie by name
+      parameters:
+        - in: query
+      responses:
+        '200':
+          description: returns an ordered list of services
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Services'
+        '401':
+          description: Authorization information is missing or invalid.
+        '400':
+          description: Invalid request, please check your request parameters.
+        '500':
+          description: Internal Server Error. Please contact the administrator.
+```
+
+- E. pagination
+
+
+### HTTP method POST - create a new service
+
+```yml
+path:
+  /services:
+    POST:
+      summary: creating a new service
+      security:
+        - bearerAuth: [admin]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                service:
+                  $ref: '#/components/schemas/service'
+      responses:
+        '201':
+          description: returns the created service with id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/service'
+        '400':
+          description: Invalid request, please check your request parameters.
+        '401':
+          description: Authorization information is either missing or invalid.
+        '403':
+          description: You are not allowed to create one or multiple users.
+        '500':
+          description: Internal Server Error. Please contact the administrator.
+```
+
+### HTTP method PUT - update a new service
+
+```yml
+
+```
